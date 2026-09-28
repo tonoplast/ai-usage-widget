@@ -28,7 +28,7 @@ export function runCodexStatusPty(options = {}) {
     let child;
 
     try {
-      const launch = getPtyShellLaunch("codex --no-alt-screen");
+      const launch = getPtyShellLaunch("codex --no-alt-screen --disable in_app_updates");
       const env = augmentPath({ ...process.env });
       preparePtyRuntime();
       child = pty.spawn(
@@ -193,7 +193,13 @@ function isReadyForStatusCommand(output) {
     return false;
   }
 
-  return hasStableHeader && hasReadySignal;
+  if (hasStableHeader && hasReadySignal) {
+    return true;
+  }
+
+  // Codex >= 0.15x dropped the boxed "model:/directory:" header; the banner
+  // shows "loading" until startup finishes, then redraws with the prompt.
+  return !/^loading$/im.test(screen) && /›/.test(screen) && !stillOnlyBooting;
 }
 
 function isUpdatePrompt(output) {
