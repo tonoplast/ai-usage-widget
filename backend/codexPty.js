@@ -28,7 +28,7 @@ export function runCodexStatusPty(options = {}) {
     let child;
 
     try {
-      const launch = getPtyShellLaunch("codex --no-alt-screen --disable in_app_updates");
+      const launch = getPtyShellLaunch("codex --no-daemon --no-alt-screen --disable in_app_updates");
       const env = augmentPath({ ...process.env });
       preparePtyRuntime();
       child = pty.spawn(
