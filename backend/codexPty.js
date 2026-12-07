@@ -78,7 +78,8 @@ export function runCodexStatusPty(options = {}) {
       }
 
       await closePtyChild(child, eventLog, {
-        exitInput: "/quit\r",
+        // Esc only: typing "/quit" into the /status panel hits its "u" hotkey, which opens chatgpt.com/settings/usage.
+        exitInput: "\u001b",
         killDelayMs: 100,
         timestamp
       });
